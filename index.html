@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тікелей Эфир: Сөз Әдебі - 10-сынып</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .tv-frame {
+            border: 4px solid #1e293b;
+            position: relative;
+            overflow: hidden;
+            background: #1e293b;
+        }
+        .live-tag {
+            background: #ef4444;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .active-link {
+            background: linear-gradient(90deg, #ef4444 0%, #b91c1c 100%);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+        .section-content {
+            display: none;
+        }
+        .section-content.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .breaking-news {
+            background: #b91c1c;
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+        .ticker {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Жоғарғы Навигация (TV Header) -->
+    <header class="bg-black border-b border-red-600 p-4 sticky top-0 z-50 flex justify-between items-center shadow-2xl">
+        <div class="flex items-center gap-4">
+            <div class="live-tag px-3 py-1 rounded text-xs font-black tracking-widest text-white">LIVE</div>
+            <h1 class="text-xl md:text-2xl font-black uppercase italic tracking-tighter">Media<span class="text-red-600">Class</span> 10</h1>
+        </div>
+        <div class="hidden md:block text-sm font-medium text-slate-400">
+            <span id="current-time">Эфир уақыты: 14:00</span>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Sidebar (Control Room) -->
+        <aside class="w-20 md:w-72 bg-slate-900 border-r border-slate-800 flex flex-col sticky top-16 h-[calc(100vh-64px)]">
+            <nav class="flex-1 p-3 space-y-4">
+                <button onclick="showSection('intro')" id="link-intro" class="nav-link w-full text-left px-4 py-4 rounded-lg flex items-center gap-3 hover:bg-slate-800 transition active-link">
+                    <span class="hidden md:inline font-bold">00. БАСТЫ ЖАҢАЛЫҚ</span>
+                </button>
+                <button onclick="showSection('task1')" id="link-task1" class="nav-link w-full text-left px-4 py-4 rounded-lg flex items-center gap-3 hover:bg-slate-800 transition">
+                    <span class="hidden md:inline font-bold">01. ЭФИРДЕГІ ТАЛДАУ</span>
+                </button>
+                <button onclick="showSection('task2')" id="link-task2" class="nav-link w-full text-left px-4 py-4 rounded-lg flex items-center gap-3 hover:bg-slate-800 transition">
+                    <span class="hidden md:inline font-bold">02. СӨЗ СҮЗГІСІ</span>
+                </button>
+                <button onclick="showSection('task3')" id="link-task3" class="nav-link w-full text-left px-4 py-4 rounded-lg flex items-center gap-3 hover:bg-slate-800 transition">
+                    <span class="hidden md:inline font-bold">03. ТІКЕЛЕЙ РЕПОРТАЖ</span>
+                </button>
+                <button onclick="showSection('eval')" id="link-eval" class="nav-link w-full text-left px-4 py-4 rounded-lg flex items-center gap-3 hover:bg-slate-800 transition">
+                    <span class="hidden md:inline font-bold">04. РЕЙТИНГ (ҚОРЫТЫНДЫ)</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Main Content (The Studio) -->
+        <main class="flex-1 pb-20">
+            
+            <!-- Intro: Headline -->
+            <section id="intro" class="section-content active">
+                <div class="relative h-64 md:h-96 w-full bg-slate-800 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?auto=format&fit=crop&q=80&w=2070" alt="News Studio" class="w-full h-full object-cover opacity-40">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h2 class="text-4xl md:text-6xl font-black uppercase leading-none mb-4">Журналистика <br><span class="text-red-600">Тұлғалары</span></h2>
+                        <p class="max-w-xl text-lg text-slate-300">Бүгінгі бағдарламада: Көрнекті журналистердің сөз мәдениеті мен этикасын зерттейміз.</p>
+                    </div>
+                </div>
+                <div class="p-8">
+                    <div class="bg-red-600/10 border-l-4 border-red-600 p-6 rounded-r-xl">
+                        <h3 class="text-red-500 font-bold uppercase tracking-widest text-sm mb-2">Сабақ мақсаты</h3>
+                        <p class="text-xl">Мәтінге сүйеніп, тұлғалардың сөз әдебін талдау және шылауларды қолданып, кәсіби монолог құрастыру.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task 1: Analysis -->
+            <section id="task1" class="section-content p-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="bg-red-600 px-4 py-2 font-black text-2xl italic">01</span>
+                        <h2 class="text-3xl font-bold uppercase">Мәтіндік талдау: Студия қонағы</h2>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-slate-800 p-6 rounded-2xl shadow-2xl relative">
+                            <div class="absolute -top-3 -right-3 bg-red-600 p-2 rounded-full">
+                                <svg class="w-6 h-6" fill="white" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?auto=format&fit=crop&q=80&w=1000" alt="Journalist" class="w-full h-48 object-cover rounded-xl mb-6 grayscale hover:grayscale-0 transition duration-500">
+                            <p class="italic text-slate-300 leading-relaxed text-lg">
+                                "...Қазақ телевизиясының аңыздары сөйлегенде әр сөзіне <span class="text-red-500 font-bold">мен</span> әр үтіріне мән беретін. Олар халық <span class="text-red-500 font-bold">үшін</span> қызмет етті, <span class="text-red-500 font-bold">бірақ</span> ешқашан арзан атаққа ұмтылған емес..."
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <div class="bg-slate-800/50 p-6 rounded-xl border border-slate-700">
+                                <h4 class="font-bold text-red-500 mb-2 underline">ТАПСЫРМА:</h4>
+                                <ul class="space-y-4">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-red-500">●</span> 
+                                        <span>Ерекшеленген шылаулардың мағыналық түрін тап.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-red-500">●</span> 
+                                        <span>Этикетке қатысты 2 басты түйінді жаз.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <textarea class="flex-1 bg-black border border-slate-700 rounded-xl p-4 focus:border-red-600 outline-none text-red-400 font-mono" placeholder="РЕПОРТЕР ЖАЗБАСЫ..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task 2: Particles -->
+            <section id="task2" class="section-content p-8">
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex items-center gap-4 mb-8">
+                        <span class="bg-red-600 px-4 py-2 font-black text-2xl italic">02</span>
+                        <h2 class="text-3xl font-bold uppercase">Сөз сүзгісі (Шылаулар)</h2>
+                    </div>
+                    <div class="bg-slate-900 border-2 border-slate-800 p-8 rounded-3xl">
+                        <div class="grid gap-6">
+                            <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-slate-800 rounded-xl hover:bg-slate-700 transition">
+                                <span class="text-slate-500 font-mono">01</span>
+                                <p class="flex-1 font-medium">Журналист этикасы ______ көптеген еңбектер жазылған.</p>
+                                <input type="text" class="bg-black border-b border-red-600 p-2 outline-none w-40 text-center" placeholder="???">
+                            </div>
+                            <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-slate-800 rounded-xl hover:bg-slate-700 transition">
+                                <span class="text-slate-500 font-mono">02</span>
+                                <p class="flex-1 font-medium">Сөз әдебі сақталмады, ______ спикер дайындықсыз келді.</p>
+                                <input type="text" class="bg-black border-b border-red-600 p-2 outline-none w-40 text-center" placeholder="???">
+                            </div>
+                            <div class="flex flex-col md:flex-row md:items-center gap-4 p-4 bg-slate-800 rounded-xl hover:bg-slate-700 transition">
+                                <span class="text-slate-500 font-mono">03</span>
+                                <p class="flex-1 font-medium">Ол кісі сөйлей бастағанда-______, залда тыныштық орнады.</p>
+                                <input type="text" class="bg-black border-b border-red-600 p-2 outline-none w-40 text-center" placeholder="???">
+                            </div>
+                        </div>
+                        <div class="mt-8 flex justify-center">
+                            <button class="bg-red-600 hover:bg-red-700 px-8 py-3 rounded-full font-black uppercase tracking-widest transition">Тексеру</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task 3: Creative -->
+            <section id="task3" class="section-content p-8">
+                <div class="max-w-4xl mx-auto text-center mb-8">
+                    <div class="inline-block bg-red-600 px-6 py-2 rounded-t-xl font-bold italic">ON AIR</div>
+                    <div class="bg-slate-800 p-8 rounded-2xl border-4 border-red-600">
+                        <h2 class="text-3xl font-black mb-4">ӨЗ РЕПОРТАЖЫҢДЫ ДАЙЫНДА</h2>
+                        <p class="text-slate-400 mb-8 italic">Кемінде 5 шылауды қолданып, аудиторияны баурап алатын монолог немесе диалог құра.</p>
+                        
+                        <div class="grid md:grid-cols-2 gap-4 mb-8">
+                            <div class="p-6 bg-slate-900 border border-slate-700 rounded-xl cursor-pointer hover:scale-105 transition">
+                                <h3 class="text-red-500 font-bold mb-2">А нұсқасы: Теле-монолог</h3>
+                                <p class="text-sm">Менің сүйікті тележүргізушімнің стилі</p>
+                            </div>
+                            <div class="p-6 bg-slate-900 border border-slate-700 rounded-xl cursor-pointer hover:scale-105 transition">
+                                <h3 class="text-red-500 font-bold mb-2">Б нұсқасы: Пресс-конференция</h3>
+                                <p class="text-sm">Сұхбат барысындағы этикет</p>
+                            </div>
+                        </div>
+
+                        <div class="relative">
+                            <textarea class="w-full h-64 bg-black border-2 border-slate-700 rounded-xl p-6 text-green-500 font-mono text-lg focus:border-red-600 outline-none" placeholder="МӘТІНДІ ОСЫНДА ТЕРІҢІЗ..."></textarea>
+                            <div class="absolute bottom-4 right-4 text-xs text-slate-500 uppercase font-bold">REC ●</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final: Ratings -->
+            <section id="eval" class="section-content p-8">
+                <div class="max-w-2xl mx-auto bg-white text-slate-900 p-8 rounded-[40px] shadow-[0_0_50px_rgba(255,255,255,0.1)]">
+                    <h2 class="text-3xl font-black uppercase text-center mb-8 italic border-b-4 border-red-600 pb-2">Эфир аяқталды</h2>
+                    <div class="space-y-6">
+                        <label class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-2xl cursor-pointer hover:bg-red-50 transition">
+                            <input type="checkbox" class="w-6 h-6 accent-red-600">
+                            <span class="font-bold">Журналистердің сөз әдебін талдай алдым</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-2xl cursor-pointer hover:bg-red-50 transition">
+                            <input type="checkbox" class="w-6 h-6 accent-red-600">
+                            <span class="font-bold">Шылауларды дұрыс қолдандым</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 border-2 border-slate-100 rounded-2xl cursor-pointer hover:bg-red-50 transition">
+                            <input type="checkbox" class="w-6 h-6 accent-red-600">
+                            <span class="font-bold">Репортажымда интонация мен паузаны ескердім</span>
+                        </label>
+                    </div>
+                    <button class="w-full mt-10 bg-slate-900 text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] hover:bg-red-600 transition duration-300">Рейтингті жіберу</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Төменгі Жүгіртпе Жол (Breaking News Ticker) -->
+    <footer class="fixed bottom-0 w-full h-10 breaking-news flex items-center z-50">
+        <div class="bg-black px-4 h-full flex items-center font-black italic text-sm skew-x-[-15deg] -ml-2">BREAKING NEWS</div>
+        <div class="ticker font-bold uppercase text-sm tracking-widest pl-4">
+            Қазақ журналистикасының көрнекті тұлғалары — Тіл тазалығы — Сөз әдебі — Шылаулардың мағынасы — Эфир мәдениеті — 10-сынып Қазақ тілі сабағы...
+        </div>
+    </footer>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active-link');
+            });
+
+            document.getElementById(id).classList.add('active');
+            document.getElementById('link-' + id).classList.add('active-link');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Уақытты жаңарту
+        setInterval(() => {
+            const now = new Date();
+            const timeStr = `Эфир уақыты: ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+            document.getElementById('current-time').innerText = timeStr;
+        }, 1000);
+    </script>
+</body>
+</html>
